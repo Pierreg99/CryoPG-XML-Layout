@@ -4,3 +4,11 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+
+node_modules/
+playwright-report/
+test-results/
+.gradle/
+**/bin/
+**/obj/
+**/target/

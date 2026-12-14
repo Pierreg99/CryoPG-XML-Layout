@@ -53,3 +53,6 @@ cryo-xml-tools generate-local "Hello" schemas/layout.xsd --consent
 ```
 
 Four native app projects, browser palette and device profiles, SAX, XPath, Relax NG, Schematron, safe SVG subset, design tokens, mapping reports and explicit provider opt-in. The local template provider is not a trained model. An optional fixed-query SaxonC adapter is available; production publication and release verification remain open; see [evidence](docs/verification.md).
+
+## Release gate / Freigabe
+[Verification evidence](docs/verification.md) · [Release checklist](docs/release-gate.md). No automatic publication.

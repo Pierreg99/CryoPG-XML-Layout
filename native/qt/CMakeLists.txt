@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(CryoXmlQt LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_AUTOUIC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+add_executable(cryo-xml-qt main.cpp main.ui)
+target_link_libraries(cryo-xml-qt PRIVATE Qt6::Widgets)

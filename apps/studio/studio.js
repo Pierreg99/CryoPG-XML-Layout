@@ -92,12 +92,24 @@ for (const button of document.querySelectorAll("[data-component]")) {
     event.dataTransfer.effectAllowed = "copy";
   });
 }
-preview.addEventListener("dragover", event => { event.preventDefault(); preview.classList.add("drop-active"); });
-preview.addEventListener("dragleave", () => preview.classList.remove("drop-active"));
-preview.addEventListener("drop", event => {
-  event.preventDefault();
-  preview.classList.remove("drop-active");
-  addComponent(event.dataTransfer.getData("text/plain"));
+for (const target of [preview, document.querySelector("#drop-zone")]) {
+  target.addEventListener("dragenter", event => { event.preventDefault(); target.classList.add("drop-active"); });
+  target.addEventListener("dragover", event => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    target.classList.add("drop-active");
+  });
+  target.addEventListener("dragleave", event => {
+    if (!target.contains(event.relatedTarget)) target.classList.remove("drop-active");
+  });
+  target.addEventListener("drop", event => {
+    event.preventDefault();
+    target.classList.remove("drop-active");
+    addComponent(event.dataTransfer.getData("text/plain"));
+  });
+}
+document.addEventListener("dragend", () => {
+  for (const target of document.querySelectorAll(".drop-active")) target.classList.remove("drop-active");
 });
 document.querySelector("#device").addEventListener("change", event => {
   preview.classList.remove("fluid", "phone", "tablet", "desktop");

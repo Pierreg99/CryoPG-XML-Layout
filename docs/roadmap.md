@@ -45,7 +45,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 027 | Reject stylesheet imports | IMPLEMENTED |
 | 028 | Add Relax NG support | IMPLEMENTED |
 | 029 | Add Schematron support | IMPLEMENTED |
-| 030 | Add XQuery adapter | OPEN |
+| 030 | Add XQuery adapter | IMPLEMENTED |
 
 ## Android
 
@@ -152,4 +152,4 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 099 | Verify CI and browser/native gates | OPEN |
 | 100 | Publish reviewed release | OPEN |
 
-Inventory: 92/100 implementation artifacts, 8 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence.
+Inventory: 93/100 implementation artifacts, 7 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence.

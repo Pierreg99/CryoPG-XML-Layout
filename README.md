@@ -2,13 +2,13 @@
 
 <p align="center"><a href="docs/guide.md"><img src="assets/cta.svg" alt="Open engineering guide" width="240"></a></p>
 
-[Studio](apps/studio/) · [CLI & SDK](docs/guide.md) · [Examples](examples/) · [Masterclass DE/EN](masterclass/) · [100 phases](docs/roadmap.md) · [Agents](agents/) · [CI](../../actions) · [Security](SECURITY.md)
+[Studio](apps/studio/) · [CLI & SDK](docs/guide.md) · [Native apps](native/) · [Examples](examples/) · [Masterclass DE/EN](masterclass/) · [100 phases](docs/roadmap.md) · [Agents](agents/) · [CI](https://github.com/Pierreg99/CryoPG-XML-Layout/actions) · [Security](SECURITY.md)
 
 ## XML Engineering / XML-Entwicklung
 
 A Python XML toolkit and browser-based schematic layout studio. / Ein Python-Toolkit für XML und ein browserbasiertes Studio zur schematischen Layout-Vorschau.
 
-**Maturity / Reifegrad:** initial foundation, not a production-ready cross-platform renderer. / Erste Grundlage, kein produktionsreifer plattformübergreifender Renderer.
+**Maturity / Reifegrad:** expanded engineering preview, native samples and verification gates. / Erweiterte Entwicklungsvorschau, native Beispiele und Abnahme-Gates.
 
 ## Quickstart / Schnellstart
 
@@ -42,4 +42,14 @@ Open http://127.0.0.1:8000/apps/studio/ in your browser. The studio never execut
 | Security | input limits, DTD rejection, external XSLT access denial |
 | Masterclass | bilingual introductory labs |
 
-Native builds, visual drag-and-drop, additional schema languages, AI integration and publishing are roadmap items. CI status must be checked on the actual commit.
+## Advanced tools / Erweiterte Werkzeuge
+
+```sh
+cryo-xml-tools xpath examples/generic/layout.xml "count(/Layout/*)"
+cryo-xml-tools rng examples/generic/layout.xml schemas/layout.rng
+cryo-xml-tools sch examples/generic/layout.xml schemas/layout.sch
+cryo-xml-tools map examples/android/res/layout/activity_main.xml
+cryo-xml-tools generate-local "Hello" schemas/layout.xsd --consent
+```
+
+Four native app projects, browser palette and device profiles, SAX, XPath, Relax NG, Schematron, safe SVG subset, design tokens, mapping reports and explicit provider opt-in. The local template provider is not a trained model. An optional fixed-query SaxonC adapter is available; production publication and release verification remain open; see [evidence](docs/verification.md).

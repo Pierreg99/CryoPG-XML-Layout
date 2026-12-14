@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cryopg-xml-layout"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bounded XML layout engineering toolkit"
 requires-python = ">=3.10"
 dependencies = ["lxml>=5,<7"]
 
+[project.optional-dependencies]
+xquery = ["saxonche>=12.5,<14"]
+
 [project.scripts]
 cryo-xml = "cryo_xml.cli:main"
+cryo-xml-tools = "cryo_xml.advanced_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

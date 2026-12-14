@@ -1,0 +1,31 @@
+name: Package and dependency audit
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine pip-audit
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python -m pip install dist/*.whl
+      - run: cryo-xml inspect examples/generic/layout.xml
+      - name: Audit resolved runtime dependencies in isolated environment
+        run: |
+          python -m venv .audit-venv
+          .audit-venv/bin/python -m pip install '.[xquery]'
+          .audit-venv/bin/python -m pip freeze | grep -vi '^cryopg-xml-layout[=@ ]' > audit-requirements.txt
+          cat audit-requirements.txt
+          python -m pip_audit --strict --no-deps -r audit-requirements.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cryopg-xml-distributions
+          path: dist/

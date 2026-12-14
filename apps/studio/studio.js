@@ -69,3 +69,37 @@ document.querySelector("#export").addEventListener("click", () => {
   } catch (error) { status.textContent = error.message; }
 });
 render();
+
+const componentNames = new Set(["Header", "Card", "Button"]);
+function addComponent(name) {
+  try {
+    if (!componentNames.has(name)) throw Error("Unsupported component");
+    const root = parseXml(source.value);
+    if (root.localName !== "Layout" || root.namespaceURI) throw Error("Palette supports generic Layout only");
+    const node = root.ownerDocument.createElement(name);
+    node.setAttribute("text", name);
+    root.append(node);
+    const next = new XMLSerializer().serializeToString(root.ownerDocument);
+    parseXml(next);
+    source.value = next;
+    render();
+  } catch (error) { status.textContent = error.message; }
+}
+for (const button of document.querySelectorAll("[data-component]")) {
+  button.addEventListener("click", () => addComponent(button.dataset.component));
+  button.addEventListener("dragstart", event => {
+    event.dataTransfer.setData("text/plain", button.dataset.component);
+    event.dataTransfer.effectAllowed = "copy";
+  });
+}
+preview.addEventListener("dragover", event => { event.preventDefault(); preview.classList.add("drop-active"); });
+preview.addEventListener("dragleave", () => preview.classList.remove("drop-active"));
+preview.addEventListener("drop", event => {
+  event.preventDefault();
+  preview.classList.remove("drop-active");
+  addComponent(event.dataTransfer.getData("text/plain"));
+});
+document.querySelector("#device").addEventListener("change", event => {
+  preview.classList.remove("fluid", "phone", "tablet", "desktop");
+  if (["fluid","phone","tablet","desktop"].includes(event.target.value)) preview.classList.add(event.target.value);
+});

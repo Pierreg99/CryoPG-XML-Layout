@@ -1,0 +1,1 @@
+<schema xmlns="http://purl.oclc.org/dsdl/schematron"><pattern id="layout"><rule context="Layout"><assert test="normalize-space(@title)">A title is required.</assert></rule></pattern></schema>

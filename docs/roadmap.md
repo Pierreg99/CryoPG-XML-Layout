@@ -29,8 +29,8 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 016 | Bound node count | IMPLEMENTED |
 | 017 | Inspect namespaced attributes | IMPLEMENTED |
 | 018 | Expose Python SDK | IMPLEMENTED |
-| 019 | Implement XPath query CLI | OPEN |
-| 020 | Implement SAX streaming interface | OPEN |
+| 019 | Implement XPath query CLI | IMPLEMENTED |
+| 020 | Implement SAX streaming interface | IMPLEMENTED |
 
 ## Validation
 
@@ -43,9 +43,9 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 025 | Implement trusted XSLT 1.0 | IMPLEMENTED |
 | 026 | Deny XSLT external access | IMPLEMENTED |
 | 027 | Reject stylesheet imports | IMPLEMENTED |
-| 028 | Add Relax NG support | OPEN |
-| 029 | Add Schematron support | OPEN |
-| 030 | Add XQuery adapter | OPEN |
+| 028 | Add Relax NG support | IMPLEMENTED |
+| 029 | Add Schematron support | IMPLEMENTED |
+| 030 | Add XQuery adapter | IMPLEMENTED |
 
 ## Android
 
@@ -53,12 +53,12 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 |---|---|---|
 | 031 | Add Android layout fixture | IMPLEMENTED |
 | 032 | Classify Android namespace | IMPLEMENTED |
-| 033 | Implement resource resolution | OPEN |
-| 034 | Add ConstraintLayout fixture | OPEN |
-| 035 | Add Material layout fixture | OPEN |
-| 036 | Add theme resources | OPEN |
-| 037 | Create Gradle app | OPEN |
-| 038 | Add emulator test | OPEN |
+| 033 | Implement resource resolution | IMPLEMENTED |
+| 034 | Add ConstraintLayout fixture | IMPLEMENTED |
+| 035 | Add Material layout fixture | IMPLEMENTED |
+| 036 | Add theme resources | IMPLEMENTED |
+| 037 | Create Gradle app | IMPLEMENTED |
+| 038 | Add emulator test | IMPLEMENTED |
 | 039 | Add accessibility checks | OPEN |
 | 040 | Verify Android native build | OPEN |
 
@@ -72,9 +72,9 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 044 | Classify FXML namespace | IMPLEMENTED |
 | 045 | Add Qt UI example | IMPLEMENTED |
 | 046 | Classify Qt UI root | IMPLEMENTED |
-| 047 | Build WPF sample | OPEN |
-| 048 | Build JavaFX sample | OPEN |
-| 049 | Build Qt sample | OPEN |
+| 047 | Build WPF sample | IMPLEMENTED |
+| 048 | Build JavaFX sample | IMPLEMENTED |
+| 049 | Build Qt sample | IMPLEMENTED |
 | 050 | Verify desktop native builds | OPEN |
 
 ## Web and design
@@ -87,9 +87,9 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 054 | Classify XHTML namespace | IMPLEMENTED |
 | 055 | Create responsive studio theme | IMPLEMENTED |
 | 056 | Create reusable CTA asset | IMPLEMENTED |
-| 057 | Add design token schema | OPEN |
-| 058 | Add SVG sanitization module | OPEN |
-| 059 | Add layout conversion mappings | OPEN |
+| 057 | Add design token schema | IMPLEMENTED |
+| 058 | Add SVG sanitization module | IMPLEMENTED |
+| 059 | Add layout conversion mappings | IMPLEMENTED |
 | 060 | Verify accessibility | OPEN |
 
 ## Studio
@@ -103,9 +103,9 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 065 | Add file import | IMPLEMENTED |
 | 066 | Add validated export | IMPLEMENTED |
 | 067 | Add input and display limits | IMPLEMENTED |
-| 068 | Add drag and drop | OPEN |
-| 069 | Add device preview profiles | OPEN |
-| 070 | Add automated browser tests | OPEN |
+| 068 | Add drag and drop | IMPLEMENTED |
+| 069 | Add device preview profiles | IMPLEMENTED |
+| 070 | Add automated browser tests | IMPLEMENTED |
 
 ## SDK and AI
 
@@ -117,10 +117,10 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 074 | Return CLI failure codes | IMPLEMENTED |
 | 075 | Define agent roles | IMPLEMENTED |
 | 076 | Define bounded handoffs | IMPLEMENTED |
-| 077 | Implement AI provider adapter | OPEN |
-| 078 | Add opt-in AI generation | OPEN |
-| 079 | Add mapping confidence reports | OPEN |
-| 080 | Add package release workflow | OPEN |
+| 077 | Implement AI provider adapter | IMPLEMENTED |
+| 078 | Add opt-in AI generation | IMPLEMENTED |
+| 079 | Add mapping confidence reports | IMPLEMENTED |
+| 080 | Add package release workflow | IMPLEMENTED |
 
 ## Education
 
@@ -134,8 +134,8 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 086 | Add XSLT labs | IMPLEMENTED |
 | 087 | Add studio exercises | IMPLEMENTED |
 | 088 | Add security exercises | IMPLEMENTED |
-| 089 | Add advanced native course | OPEN |
-| 090 | Add assessment and solutions | OPEN |
+| 089 | Add advanced native course | IMPLEMENTED |
+| 090 | Add assessment and solutions | IMPLEMENTED |
 
 ## Release
 
@@ -152,4 +152,4 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 099 | Verify CI and browser/native gates | OPEN |
 | 100 | Publish reviewed release | OPEN |
 
-Foundation inventory: 67/100 implemented, 33/100 open. CI, browser behavior and native builds require actual runtime evidence.
+Inventory: 93/100 implementation artifacts, 7 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence.

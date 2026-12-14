@@ -12,3 +12,6 @@ test-results/
 **/bin/
 **/obj/
 **/target/
+
+.audit-venv/
+audit-requirements.txt

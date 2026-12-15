@@ -60,7 +60,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 037 | Create Gradle app | IMPLEMENTED |
 | 038 | Add emulator test | IMPLEMENTED |
 | 039 | Add accessibility checks | IMPLEMENTED |
-| 040 | Verify Android native build | OPEN |
+| 040 | Verify Android native build | VERIFIED (f365ce0; debug and lint) |
 
 ## Desktop
 
@@ -90,7 +90,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 057 | Add design token schema | IMPLEMENTED |
 | 058 | Add SVG sanitization module | IMPLEMENTED |
 | 059 | Add layout conversion mappings | IMPLEMENTED |
-| 060 | Verify accessibility | OPEN |
+| 060 | Verify accessibility | VERIFIED (f365ce0; automated studio checks only) |
 
 ## Studio
 
@@ -149,7 +149,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 096 | Configure CI matrix | IMPLEMENTED |
 | 097 | Configure read-only workflow token | IMPLEMENTED |
 | 098 | Run dependency audit | VERIFIED (5006478) |
-| 099 | Verify CI and browser/native gates | OPEN |
+| 099 | Verify CI and browser/native gates | VERIFIED (f365ce0; configured automatic gates) |
 | 100 | Publish reviewed release | OPEN |
 
-Inventory: 96/100 implemented or historically verified, 4 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence and release-gate.md for final acceptance. Historical VERIFIED status does not imply the latest head passed; desktop runtime/accessibility remain separate manual checks.
+Inventory: 99/100 implemented or historically verified, 1 open release gate. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 have verified native builds at f365ce0. Phase 039 remains implemented, not device-verified. Phase 060 does not establish full WCAG conformance. Phase 099 excludes skipped manual emulator tests and does not imply production readiness. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence and release-gate.md for final acceptance. Historical VERIFIED status does not imply the latest head passed; desktop runtime/accessibility remain separate manual checks.

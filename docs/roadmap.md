@@ -59,7 +59,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 036 | Add theme resources | IMPLEMENTED |
 | 037 | Create Gradle app | IMPLEMENTED |
 | 038 | Add emulator test | IMPLEMENTED |
-| 039 | Add accessibility checks | OPEN |
+| 039 | Add accessibility checks | IMPLEMENTED |
 | 040 | Verify Android native build | OPEN |
 
 ## Desktop
@@ -75,7 +75,7 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 047 | Build WPF sample | IMPLEMENTED |
 | 048 | Build JavaFX sample | IMPLEMENTED |
 | 049 | Build Qt sample | IMPLEMENTED |
-| 050 | Verify desktop native builds | OPEN |
+| 050 | Verify desktop native builds | VERIFIED (5006478) |
 
 ## Web and design
 
@@ -148,8 +148,8 @@ Priority is sequential within each dependency stage. Foundation items are **IMPL
 | 095 | Add external resource tests | IMPLEMENTED |
 | 096 | Configure CI matrix | IMPLEMENTED |
 | 097 | Configure read-only workflow token | IMPLEMENTED |
-| 098 | Run dependency audit | OPEN |
+| 098 | Run dependency audit | VERIFIED (5006478) |
 | 099 | Verify CI and browser/native gates | OPEN |
 | 100 | Publish reviewed release | OPEN |
 
-Inventory: 93/100 implementation artifacts, 7 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence.
+Inventory: 96/100 implemented or historically verified, 4 open gates/tasks. Phase 20 is a bounded SAX interface (not unbounded streaming); 38 includes instrumentation test source, not a completed emulator run; 47–49 are native project sources, not verified builds. Phase 77/78 covers a provider contract and offline opt-in baseline, not a connected AI model. See verification.md for commit-specific evidence and release-gate.md for final acceptance. Historical VERIFIED status does not imply the latest head passed; desktop runtime/accessibility remain separate manual checks.

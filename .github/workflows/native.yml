@@ -21,7 +21,15 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
           accept-android-sdk-licenses: false
-      - run: gradle -p native/android assembleDebug assembleDebugAndroidTest lintDebug
+      - run: bash scripts/android-build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-debug-evidence
+          path: |
+            native/android/app/build/outputs/apk/**/*.apk
+            native/android/app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
   emulator:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04

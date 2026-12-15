@@ -25,6 +25,10 @@ jobs:
           .audit-venv/bin/python -m pip freeze | grep -vi '^cryopg-xml-layout[=@ ]' > audit-requirements.txt
           cat audit-requirements.txt
           python -m pip_audit --strict --no-deps -r audit-requirements.txt
+      - name: Record and verify release candidate checksums
+        run: |
+          python scripts/release_manifest.py dist "$(git rev-parse HEAD)"
+          python scripts/release_manifest.py dist "$(git rev-parse HEAD)" --verify
       - uses: actions/upload-artifact@v4
         with:
           name: cryopg-xml-distributions
